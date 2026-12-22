@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from database.models import CLASSIFICATION_RANK, Classification, ProgramRecord
 from database.storage import Storage
-from engine.normalizer import extract_domain, normalize_url
+from engine.normalizer import SHARED_CODE_AND_CONTENT_HOSTS, extract_domain, normalize_url
 
 
 def build_dedup_key(domain: str, program_url: str, third_party_platform: str = "") -> str:
@@ -15,13 +15,15 @@ def build_dedup_key(domain: str, program_url: str, third_party_platform: str = "
     Self-hosted programs are keyed by normalized root domain so discovering both
     `example.com/security.txt` and `example.com/bug-bounty` updates one record
     instead of triggering duplicate alerts.
-    Third-party hosted programs include the platform + normalized URL path so
-    different companies hosted on hackerone.com never collide.
+    Third-party hosted and shared-host repository URLs include the full normalized
+    URL so different organizations/repos never collide.
     """
     root = extract_domain(domain or program_url)
     if third_party_platform:
         norm = normalize_url(program_url)
         return f"3p:{third_party_platform.lower()}:{norm}"
+    if root in SHARED_CODE_AND_CONTENT_HOSTS:
+        return f"shared:{normalize_url(program_url)}"
     return f"self:{root}" if root else f"url:{normalize_url(program_url)}"
 
 

@@ -29,6 +29,8 @@ class TestNormalizer(unittest.TestCase):
     def test_extract_domain_handles_subdomains_and_multipart_tlds(self) -> None:
         self.assertEqual(extract_domain("https://security.acme.com/policy"), "acme.com")
         self.assertEqual(extract_domain("https://www.example.co.uk/security.txt"), "example.co.uk")
+        self.assertEqual(extract_domain("https://acme.github.io/security"), "acme.github.io")
+        self.assertEqual(extract_domain("https://keiko-radar.pages.dev/"), "keiko-radar.pages.dev")
         self.assertEqual(extract_hostname("https://www.sub.example.com/x"), "sub.example.com")
 
     def test_is_well_known_path(self) -> None:

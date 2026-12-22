@@ -223,6 +223,20 @@ class TestVerifierAndClassifier(unittest.TestCase):
         dec = self.classifier.classify(cand, crawl, ver)
         self.assertEqual(dec.classification, Classification.POTENTIAL_NEW_PROGRAM.value)
 
+    def test_shared_code_host_repo_is_not_confirmed_self_hosted_bounty(self) -> None:
+        cand = DiscoveryCandidate(url="https://github.com/someone/direct-bounty-finder", source="github:repos")
+        crawl = CrawlResult(
+            requested_url="https://github.com/someone/direct-bounty-finder",
+            final_url="https://github.com/someone/direct-bounty-finder",
+            status_code=200,
+            accessible=True,
+            title="someone/direct-bounty-finder",
+            text="Tool to find bug bounty rewards up to $50 and $0 false positives. Contact security@example.com.",
+        )
+        ver = self.verifier.verify(cand, crawl, today=self.today)
+        dec = self.classifier.classify(cand, crawl, ver)
+        self.assertEqual(dec.classification, Classification.FALSE_POSITIVE.value)
+
 
 if __name__ == "__main__":
     unittest.main()

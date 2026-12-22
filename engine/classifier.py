@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from database.models import Classification, CrawlResult, DiscoveryCandidate, VerificationResult
-from engine.normalizer import extract_domain
+from engine.normalizer import SHARED_CODE_AND_CONTENT_HOSTS, extract_domain
 
 
 @dataclass
@@ -48,6 +48,19 @@ class Classifier:
                 classification=Classification.FALSE_POSITIVE.value,
                 confidence="high",
                 confidence_score=0.95,
+                reasons=reasons,
+            )
+
+        # Shared code/blog hosts (e.g., github.com/user/tool) are not self-hosted company
+        # domains unless they point to an external company policy URL.
+        if domain in SHARED_CODE_AND_CONTENT_HOSTS and not verification.third_party_platform:
+            reasons.append(
+                f"Page is hosted on shared code/content platform '{domain}' without a verified external company program URL."
+            )
+            return ClassificationDecision(
+                classification=Classification.FALSE_POSITIVE.value,
+                confidence="medium",
+                confidence_score=0.8,
                 reasons=reasons,
             )
 

@@ -12,8 +12,10 @@ from bs4 import BeautifulSoup
 from database.models import CrawlResult, WellKnownFindings
 from engine.http_client import SafeHttpClient
 from engine.normalizer import (
+    SHARED_CODE_AND_CONTENT_HOSTS,
     WELL_KNOWN_PATHS,
     dedupe_urls,
+    extract_domain,
     is_well_known_path,
     normalize_url,
     normalize_whitespace,
@@ -270,29 +272,35 @@ class Crawler:
                     elif "bug" in result.final_url.lower():
                         wk.bugbounty_txt_url = result.final_url
 
-        if probe_domain_well_known and result.final_url:
-            parsed = urlparse(result.final_url)
-            if parsed.scheme in ("http", "https") and parsed.netloc:
-                origin = f"{parsed.scheme}://{parsed.netloc}"
-                wk = self.probe_well_known(origin)
-                # Merge without clobbering already-parsed direct file
-                for u in wk.found_urls:
-                    if u not in result.well_known.found_urls:
-                        result.well_known.found_urls.append(u)
-                result.well_known.raw_text_snippets.update(wk.raw_text_snippets)
-                for attr in ("contacts", "policy_urls", "acknowledgments_urls", "canonical_urls", "encryption_urls"):
-                    dest = getattr(result.well_known, attr)
-                    for item in getattr(wk, attr):
-                        if item not in dest:
-                            dest.append(item)
-                if not result.well_known.security_txt_url:
-                    result.well_known.security_txt_url = wk.security_txt_url
-                if not result.well_known.bugbounty_txt_url:
-                    result.well_known.bugbounty_txt_url = wk.bugbounty_txt_url
-                if not result.well_known.expires:
-                    result.well_known.expires = wk.expires
-                if not result.well_known.preferred_languages:
-                    result.well_known.preferred_languages = wk.preferred_languages
+        parsed_final = urlparse(result.final_url or "")
+        final_domain = extract_domain(result.final_url or "")
+        if (
+            probe_domain_well_known
+            and result.final_url
+            and final_domain not in SHARED_CODE_AND_CONTENT_HOSTS
+            and parsed_final.scheme in ("http", "https")
+            and parsed_final.netloc
+        ):
+            origin = f"{parsed_final.scheme}://{parsed_final.netloc}"
+            wk = self.probe_well_known(origin)
+            # Merge without clobbering already-parsed direct file
+            for u in wk.found_urls:
+                if u not in result.well_known.found_urls:
+                    result.well_known.found_urls.append(u)
+            result.well_known.raw_text_snippets.update(wk.raw_text_snippets)
+            for attr in ("contacts", "policy_urls", "acknowledgments_urls", "canonical_urls", "encryption_urls"):
+                dest = getattr(result.well_known, attr)
+                for item in getattr(wk, attr):
+                    if item not in dest:
+                        dest.append(item)
+            if not result.well_known.security_txt_url:
+                result.well_known.security_txt_url = wk.security_txt_url
+            if not result.well_known.bugbounty_txt_url:
+                result.well_known.bugbounty_txt_url = wk.bugbounty_txt_url
+            if not result.well_known.expires:
+                result.well_known.expires = wk.expires
+            if not result.well_known.preferred_languages:
+                result.well_known.preferred_languages = wk.preferred_languages
 
         return result
 

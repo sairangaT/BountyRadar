@@ -59,6 +59,34 @@ MULTI_PART_TLDS = {
     "com.cn",
     "com.tw",
     "com.hk",
+    # Multi-tenant hosting suffixes where each subdomain is an independent site
+    "github.io",
+    "gitlab.io",
+    "pages.dev",
+    "workers.dev",
+    "vercel.app",
+    "netlify.app",
+    "herokuapp.com",
+    "fly.dev",
+    "onrender.com",
+    "blogspot.com",
+    "wordpress.com",
+    "substack.com",
+    "notion.site",
+    "webflow.io",
+    "readthedocs.io",
+}
+
+SHARED_CODE_AND_CONTENT_HOSTS = {
+    "github.com",
+    "gist.github.com",
+    "gitlab.com",
+    "bitbucket.org",
+    "medium.com",
+    "dev.to",
+    "reddit.com",
+    "news.ycombinator.com",
+    "substack.com",
 }
 
 MONTH_NAMES = (
