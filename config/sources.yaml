@@ -1,0 +1,88 @@
+# BountyRadar data sources configuration
+# Free-first discovery sources. Keep feeds and seed lists focused on
+# high-signal security announcements and newly launched self-hosted programs.
+
+settings:
+  user_agent: "BountyRadar/0.1 (+https://github.com/sairangaT/BountyRadar)"
+  request_timeout_seconds: 15
+  max_retries: 3
+  retry_backoff_seconds: 1.5
+  per_domain_delay_seconds: 1.5
+  respect_robots_txt: true
+  max_response_bytes: 2097152  # 2 MiB safety limit
+  max_items_per_source: 25
+  freshness_window_days: 120
+  # Classifications that trigger Telegram alerts
+  alert_classifications:
+    - "Confirmed self-hosted bounty"
+  # Also alert if an existing Self-hosted VDP / Potential program gets upgraded
+  alert_on_upgrade: true
+  # If true, send alerts even when launch date is unknown (still requires
+  # high verification confidence & first discovery). Set false for stricter noise control.
+  alert_on_unknown_launch_date: false
+
+well_known_paths:
+  - "/.well-known/security.txt"
+  - "/.well-known/bugbounty.txt"
+  - "/security.txt"
+  - "/bugbounty.txt"
+  - "/bug-bounty.txt"
+  - "/security/bug-bounty.txt"
+
+github:
+  enabled: true
+  # Search GitHub public repositories and code/issues via official REST API
+  max_pages: 1
+  per_page: 20
+  lookback_days: 90
+  # Optional explicit repository watchlists (e.g. security advisory repos)
+  watch_repos: []
+
+rss:
+  enabled: true
+  # Public security blogs, announcements, and release feeds.
+  # Keep only feeds that publish legitimate security or bug bounty announcements.
+  feeds:
+    - name: "Hacker News - Bug Bounty Search"
+      url: "https://hnrss.org/newest?q=%22bug+bounty+program%22+OR+%22launching+our+bug+bounty%22"
+      category: "community"
+    - name: "Hacker News - Security.txt"
+      url: "https://hnrss.org/newest?q=security.txt+bounty"
+      category: "community"
+    - name: "Reddit r/bugbounty New"
+      url: "https://www.reddit.com/r/bugbounty/new/.rss"
+      category: "community"
+    - name: "Google Online Security Blog"
+      url: "https://security.googleblog.com/feeds/posts/default?alt=rss"
+      category: "vendor_blog"
+    - name: "Cloudflare Security Blog"
+      url: "https://blog.cloudflare.com/tag/security/rss/"
+      category: "vendor_blog"
+
+search:
+  enabled: true
+  # Permitted search APIs only (NO scraping of Google HTML SERPs).
+  # Provider order: brave, serper, google_cse, searxng (auto-skipped if API key unset).
+  providers:
+    - "brave"
+    - "serper"
+    - "google_cse"
+    - "searxng"
+  results_per_query: 10
+  max_queries_per_run: 8
+  recency_after_date: "2026-11-01"
+
+company_pages:
+  enabled: true
+  # Seed company domains to monitor directly for /.well-known/security.txt,
+  # /bugbounty.txt, and policy updates. Add your own target domains here.
+  seed_domains: []
+  # Optional extra policy paths checked when discovering directly from domains
+  candidate_policy_paths:
+    - "/security"
+    - "/security/bug-bounty"
+    - "/bug-bounty"
+    - "/bugbounty"
+    - "/responsible-disclosure"
+    - "/vulnerability-disclosure"
+    - "/security-policy"

@@ -1,0 +1,184 @@
+# Search queries, GitHub queries, and rule-based classification keywords.
+
+search_queries:
+  exact_launch_phrases:
+    - '"we launched our bug bounty program"'
+    - '"launching our bug bounty program"'
+    - '"introducing our bug bounty program"'
+    - '"our bug bounty program is now live"'
+    - '"new bug bounty program"'
+    - '"security researchers" "bug bounty program" "now accepting reports"'
+    - '"we pay security researchers" "vulnerability disclosure"'
+    - '"responsible disclosure program" "cash rewards"'
+    - '"Bug bounty rewards" "USD"'
+    - '"Rewards up to" "bug bounty"'
+  url_dorks:
+    - 'inurl:security "bug bounty"'
+    - 'inurl:bug-bounty "security researchers"'
+    - 'inurl:bugbounty "rewards"'
+    - 'inurl:responsible-disclosure "reward"'
+    - 'inurl:security-policy "bug bounty"'
+  recent_templates:
+    - '"bug bounty program" after:{after_date}'
+    - '"launching our bug bounty" after:{after_date}'
+
+github_queries:
+  repositories:
+    - '"bug bounty program" created:>{since_date}'
+    - 'filename:security.txt "bug bounty"'
+    - '"self-hosted" "bug bounty" created:>{since_date}'
+  issues:
+    - '"new bug bounty program" is:issue created:>{since_date}'
+    - '"launched our bug bounty" is:issue created:>{since_date}'
+
+rss_match_keywords:
+  - "bug bounty"
+  - "bugbounty"
+  - "security reward"
+  - "cash reward"
+  - "responsible disclosure"
+  - "vulnerability disclosure"
+  - "reward program"
+  - "security researchers"
+  - "security.txt"
+
+third_party_platforms:
+  hackerone:
+    - "hackerone.com"
+  bugcrowd:
+    - "bugcrowd.com"
+  intigriti:
+    - "intigriti.com"
+  yeswehack:
+    - "yeswehack.com"
+  open_bug_bounty:
+    - "openbugbounty.org"
+  immunefi:
+    - "immunefi.com"
+  huntr:
+    - "huntr.com"
+    - "huntr.dev"
+  federacy:
+    - "federacy.com"
+  synack:
+    - "synack.com"
+  cobalt:
+    - "cobalt.io"
+  hackenproof:
+    - "hackenproof.com"
+  bugbase:
+    - "bugbase.ai"
+  standoff365:
+    - "standoff365.com"
+  hackrate:
+    - "hckrt.com"
+    - "hackrate.io"
+
+classification_rules:
+  bounty_strong_signals:
+    - "bug bounty reward"
+    - "bug bounty rewards"
+    - "cash reward"
+    - "cash rewards"
+    - "monetary reward"
+    - "monetary rewards"
+    - "financial reward"
+    - "we pay security researchers"
+    - "rewards up to"
+    - "bounty up to"
+    - "payout"
+    - "payouts"
+    - "reward table"
+    - "bounty table"
+    - "bounty amounts"
+    - "eligible for a reward"
+    - "eligible for a bounty"
+    - "award bounties"
+    - "paid bug bounty"
+  vdp_signals:
+    - "vulnerability disclosure"
+    - "responsible disclosure"
+    - "coordinated disclosure"
+    - "report a security vulnerability"
+    - "report security vulnerabilities"
+    - "security vulnerability report"
+    - "disclosure policy"
+    - "security.txt"
+    - "safe harbor"
+  no_bounty_signals:
+    - "no monetary reward"
+    - "no financial reward"
+    - "not offer monetary"
+    - "not offer bounty"
+    - "do not offer bounties"
+    - "do not pay bounties"
+    - "does not pay bounties"
+    - "unpaid"
+    - "hall of fame only"
+    - "no cash reward"
+    - "strictly voluntary"
+  accepting_reports_signals:
+    - "now accepting reports"
+    - "accepting reports"
+    - "submit a report"
+    - "submit vulnerability"
+    - "report a vulnerability"
+    - "send reports to"
+    - "email us at"
+    - "contact:"
+    - "pgp"
+    - "encrypted email"
+    - "disclose responsibly"
+    - "safe harbor"
+    - "submission guidelines"
+    - "how to report"
+  closed_program_signals:
+    - "program is closed"
+    - "program has ended"
+    - "no longer accepting reports"
+    - "temporarily paused"
+    - "bounty program is paused"
+    - "deprecated program"
+    - "archived program"
+    - "sunset our bug bounty"
+    - "discontinued our bug bounty"
+  false_positive_host_denylist:
+    - "linkedin.com"
+    - "twitter.com"
+    - "x.com"
+    - "facebook.com"
+    - "instagram.com"
+    - "youtube.com"
+    - "tiktok.com"
+    - "wikipedia.org"
+    - "dictionary.com"
+    - "coursera.org"
+    - "udemy.com"
+    - "indeed.com"
+    - "glassdoor.com"
+  false_positive_title_signals:
+    - "list of bug bounty"
+    - "awesome bug bounty"
+    - "top 10 bug bounty"
+    - "best bug bounty programs"
+    - "bug bounty writeup"
+    - "bug bounty write-up"
+    - "how i earned $"
+    - "how i made $"
+    - "my first bug bounty"
+    - "bug bounty course"
+    - "bug bounty tutorial"
+    - "careers"
+    - "job opening"
+    - "we are hiring"
+    - "salary"
+  launch_date_phrases:
+    - "we launched our bug bounty"
+    - "launching our bug bounty"
+    - "introducing our bug bounty"
+    - "bug bounty program is now live"
+    - "new bug bounty program"
+    - "launched on"
+    - "effective date"
+    - "published on"
+    - "last updated"
