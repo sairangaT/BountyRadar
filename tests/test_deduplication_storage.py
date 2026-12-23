@@ -119,6 +119,55 @@ class TestDeduplicationAndStorage(unittest.TestCase):
         self.assertTrue(decision.is_duplicate)
         self.assertFalse(decision.is_upgrade)
 
+    def test_alert_gate_for_unknown_vs_old_launch_dates(self) -> None:
+        unknown_date_bounty = ProgramRecord(
+            dedup_key="self:freshco.io",
+            domain="freshco.io",
+            company_name="FreshCo",
+            program_url="https://freshco.io/security",
+            classification=Classification.CONFIRMED_SELF_HOSTED_BOUNTY.value,
+            confidence="high",
+            confidence_score=0.9,
+            evidence_launch_date="",
+            launch_date_source="unknown",
+            is_genuinely_new=False,
+        )
+        self.assertTrue(
+            should_send_alert(
+                unknown_date_bounty,
+                is_new_record=True,
+                is_upgrade=False,
+                existing_alerted_class="",
+                alert_classifications={Classification.CONFIRMED_SELF_HOSTED_BOUNTY.value},
+                alert_on_upgrade=True,
+                alert_on_unknown_launch_date=True,
+            )
+        )
+
+        old_date_bounty = ProgramRecord(
+            dedup_key="self:oldco.io",
+            domain="oldco.io",
+            company_name="OldCo",
+            program_url="https://oldco.io/security",
+            classification=Classification.CONFIRMED_SELF_HOSTED_BOUNTY.value,
+            confidence="high",
+            confidence_score=0.9,
+            evidence_launch_date="2020-01-01",
+            launch_date_source="page_text",
+            is_genuinely_new=False,
+        )
+        self.assertFalse(
+            should_send_alert(
+                old_date_bounty,
+                is_new_record=True,
+                is_upgrade=False,
+                existing_alerted_class="",
+                alert_classifications={Classification.CONFIRMED_SELF_HOSTED_BOUNTY.value},
+                alert_on_upgrade=True,
+                alert_on_unknown_launch_date=True,
+            )
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

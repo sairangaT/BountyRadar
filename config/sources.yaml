@@ -18,8 +18,8 @@ settings:
   # Also alert if an existing Self-hosted VDP / Potential program gets upgraded
   alert_on_upgrade: true
   # If true, send alerts even when launch date is unknown (still requires
-  # high verification confidence & first discovery). Set false for stricter noise control.
-  alert_on_unknown_launch_date: false
+  # high verification confidence & first discovery). Old explicit dates are still skipped.
+  alert_on_unknown_launch_date: true
 
 well_known_paths:
   - "/.well-known/security.txt"
