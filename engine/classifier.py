@@ -27,6 +27,7 @@ class Classifier:
         self.rules = keywords.get("classification_rules", {})
         self.denylist_hosts = {h.lower() for h in self.rules.get("false_positive_host_denylist", [])}
         self.fp_title_signals = [s.lower() for s in self.rules.get("false_positive_title_signals", [])]
+        self.fp_content_signals = [s.lower() for s in self.rules.get("false_positive_content_signals", [])]
         self.vdp_signals = [s.lower() for s in self.rules.get("vdp_signals", [])]
         self.bounty_strong_signals = [s.lower() for s in self.rules.get("bounty_strong_signals", [])]
 
@@ -71,6 +72,16 @@ class Classifier:
                 classification=Classification.FALSE_POSITIVE.value,
                 confidence="high",
                 confidence_score=0.9,
+                reasons=reasons,
+            )
+
+        matched_fp_content = next((sig for sig in self.fp_content_signals if sig in text_lower), "")
+        if matched_fp_content:
+            reasons.append(f"Page content matches directory/aggregator false-positive signal: '{matched_fp_content}'.")
+            return ClassificationDecision(
+                classification=Classification.FALSE_POSITIVE.value,
+                confidence="high",
+                confidence_score=0.88,
                 reasons=reasons,
             )
 

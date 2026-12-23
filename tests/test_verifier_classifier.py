@@ -237,6 +237,20 @@ class TestVerifierAndClassifier(unittest.TestCase):
         dec = self.classifier.classify(cand, crawl, ver)
         self.assertEqual(dec.classification, Classification.FALSE_POSITIVE.value)
 
+    def test_bounty_aggregator_directory_is_false_positive(self) -> None:
+        cand = DiscoveryCandidate(url="https://radar.example.dev/", source="github:repos")
+        crawl = CrawlResult(
+            requested_url="https://radar.example.dev/",
+            final_url="https://radar.example.dev/",
+            status_code=200,
+            accessible=True,
+            title="Keiko Bug Bounty Radar",
+            text="Browse bug bounty programs and rewards up to $50,000 in our bug bounty directory. Contact security@radar.example.dev.",
+        )
+        ver = self.verifier.verify(cand, crawl, today=self.today)
+        dec = self.classifier.classify(cand, crawl, ver)
+        self.assertEqual(dec.classification, Classification.FALSE_POSITIVE.value)
+
 
 if __name__ == "__main__":
     unittest.main()
